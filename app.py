@@ -1,5 +1,6 @@
 import pandas as pd
 from dash import Dash
+import dash_bootstrap_components as dbc
 from src.layouts import get_layout
 from src.callbacks import register_callbacks
 
@@ -11,15 +12,7 @@ data = (
 regions = data["region"].drop_duplicates().sort_values().tolist()
 avocado_types = data["type"].drop_duplicates().sort_values().tolist()
 
-external_stylesheets = [
-    {
-        "href": (
-            "https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap"
-        ),
-        "rel": "stylesheet",
-    },
-]
-app = Dash(__name__, external_stylesheets=external_stylesheets)
+app = Dash(__name__, external_stylesheets=[dbc.themes.MORPH])
 app.title = "Avocado Analytics: Understand Your Avocados!"
 
 
